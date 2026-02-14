@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Lettre importante 💌</title>
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffe6f0;
+    font-family:Arial;
+    text-align:center;
+}
+
+.container {
+    max-width:600px;
+}
+
+img {
+    width:250px;
+    margin-bottom:20px;
+    border-radius:15px;
+}
+
+button {
+    padding:12px 25px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+input {
+    padding:10px;
+    font-size:16px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+function pageAccueil(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="lettre.jpg">
+    <h2>Comment vous appelez vous ?</h2>
+    <input type="text" id="prenom">
+    <br>
+    <button onclick="verifierNom()">Valider</button>
+</div>
+`;
+}
+
+function verifierNom(){
+let nom = document.getElementById("prenom").value.trim();
+
+if(nom === "Amélie Monzie"){
+    pagePote();
+} else {
+    pageErreurNom();
+}
+}
+
+function pageErreurNom(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="bizarre.gif">
+    <h2>Ah bizarre j’ai envoyé le lien qu’à Amélie Monzie, t’es sûr que c’est pas toi ?</h2>
+    <button onclick="pageCestMoi()">Si c’est moi</button>
+    <button onclick="pagePasMoi()">Non c’est pas moi</button>
+</div>
+`;
+}
+
+function pagePasMoi(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="degage.gif">
+    <h2>Bah qu’est ce que qu’est ce que tu fous là dégage</h2>
+</div>
+`;
+}
+
+function pageCestMoi(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <h2>Bah tu sais pas écrire ton prénom ?</h2>
+    <button onclick="pageAccueil()">Réessayer (pour pas passer pour une attardée)</button>
+</div>
+`;
+}
+
+function pagePote(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="pote.gif">
+    <h2>Trop cool j’ai mon pote là bas qui a une question pour toi. Ça te dit d’aller le voir ?</h2>
+    <button onclick="pageValentine()">Oui</button>
+    <button onclick="pageNonPote()">Non</button>
+</div>
+`;
+}
+
+/* ✅ NON sur "aller voir le pote ?" -> "Comment ça non ?" */
+function pageNonPote(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="peur.gif">
+    <h2>Comment ça non ? Tu vas pas le laisser tout seul dans son coin</h2>
+    <button onclick="pageValentine()">T’as raison il me fait de la peine, j’y vais</button>
+    <button onclick="pageForce()">Si, il fait peur ton pote</button>
+</div>
+`;
+}
+
+function pageForce(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <h2>Ah mais t’as cru que y’avait le choix ??</h2>
+    <button onclick="pageValentine()">Aller voir ce fameux pote</button>
+</div>
+`;
+}
+
+function pageValentine(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="valentine.jpg">
+    <h2>Do you want to be my valentine ?</h2>
+    <button onclick="pageYes()">Yessss !</button>
+    <button onclick="pageRefusValentine()">Euh non c’est bon ça va aller</button>
+</div>
+`;
+}
+
+/* ✅ NON sur "valentine ?" -> message "ahah" + bouton réessayer qui renvoie sur valentine */
+function pageRefusValentine(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <h2>euh t’as du te tromper de bouton ahah t’inquiète moi aussi ça m’arrive de temps en temps, enfin non pas vraiment mais j’imagine que ça peut dériver avec le stress et tout ahaha</h2>
+    <button onclick="pageValentine()">Réessayer</button>
+</div>
+`;
+}
+
+function pageYes(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="ready.jpg">
+    <h2>Trop cool tu me dis quand t’es ready et je déploie tout</h2>
+    <button onclick="pageFinal()">Lesgooo (ça commençait à être long)</button>
+</div>
+`;
+}
+
+function pageFinal(){
+document.getElementById("app").innerHTML = `
+<div class="container">
+    <img src="artiste.jpg">
+    <h2>J’ai tout donné sur ça. Passe une bonne Journée, en espérant se revoir vite (normalement tu dois être en capacité de screen celui la)</h2>
+</div>
+`;
+}
+
+pageAccueil();
+
+</script>
+</body>
+</html>
